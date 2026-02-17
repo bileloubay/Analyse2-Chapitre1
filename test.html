@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Editable Page Example</title>
+        <style>
+            p[contenteditable="true"] {
+                border: 1px dashed #999;
+                padding: 5px;
+                min-width: 100px;
+            }
+            p[contenteditable="true"]:focus {
+                border: 1px solid #333;
+                background-color: #fdfd96;
+            }
+        </style>
+    </head>
+    <body>
+        <h2>My Editable Page</h2>
+
+        <p id="para1" contenteditable="true">Click here to edit this text!</p>
+        <p id="para2" contenteditable="true">And edit this one too!</p>
+
+        <script>
+            // Load saved content from localStorage
+            ['para1', 'para2'].forEach(id => {
+                const saved = localStorage.getItem(id);
+                if (saved) {
+                    document.getElementById(id).innerText = saved;
+                }
+            });
+
+            // Save changes automatically as you type
+            ['para1', 'para2'].forEach(id => {
+                const p = document.getElementById(id);
+                p.addEventListener('input', () => {
+                    localStorage.setItem(id, p.innerText);
+                });
+            });
+            
+        </script>
+
+    </body>
+</html>
